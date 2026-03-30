@@ -5,7 +5,6 @@
 
 using namespace std;
 
-// --- PROTOTYPE (Deklarasi agar fungsi bisa dipanggil di main) ---
 int yearsOld(tm* input, tm* current);
 int monthsOld(tm* input, tm* current);
 string dayOfDate(tm* input);
@@ -44,12 +43,11 @@ int main() {
     return 0;
 }
 
-// --- ISI LOGIKA FUNGSI (Sesuai permintaanmu di taruh paling bawah) ---
 
 int yearsOld(tm* input, tm* current) {
     int age = current->tm_year - input->tm_year;
     
-    // Logika pengecekan apakah sudah lewat ulang tahun atau belum
+    
     if (current->tm_mon < input->tm_mon || 
        (current->tm_mon == input->tm_mon && current->tm_mday < input->tm_mday)) {
         age--;
@@ -61,7 +59,7 @@ int yearsOld(tm* input, tm* current) {
 int monthsOld(tm* input, tm* current) {
     int months = current->tm_mon - input->tm_mon;
     
-    // Logika jika tanggal sekarang belum sampai ke tanggal lahir di bulan ini
+    
     if (current->tm_mday < input->tm_mday) {
         months--;
     }
@@ -74,9 +72,9 @@ int monthsOld(tm* input, tm* current) {
 }
 
 string dayOfDate(tm* input) {
-    // Array nama hari
+    
     string days[] = {"Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
     
-    // Mengambil index hari dari struct tm (0-6)
+    
     return days[input->tm_wday];
 }
